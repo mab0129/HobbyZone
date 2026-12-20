@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %} Login {% endblock %}
+{% block content %}
+<div class="card mt-5 text-white" style="width:500px">
+    <div class="card-header">
+        <h2>Login</h2>
+    </div>
+    <div class="card-body">
+        <form method="post"> 
+            <div class="mb-3">
+                <label for="Email" class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" id="username" >
+            </div> 
+            
+            <div class="mb-3">
+                <label for="Password1" class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" id="password">
+            </div>
+            
+        
+            <button type="submit" class="btn btn-purple">Login</button>
+
+        </form>
+    </div>
+    <div class="card-footer">
+        <h6 class="text-light fw-700">Don't have an account? <a class="text-light" href="/signup">Signup</a></h6>
+    </div>
+</div>
+{% endblock %}

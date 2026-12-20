@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %} {{ p.project_name }} {% endblock %}
+{% block content %}
+{% macro post(url, label, cls='btn btn-sm btn-link text-dark p-0 ms-2') %}
+<form method="post" action="{{ url }}" class="d-inline">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <button class="{{ cls }}">{{ label }}</button>
+</form>
+{% endmacro %}
+
+<div class="w-100 py-4">
+    <a class="dark-text heavy-text" href="{{ url_for('views.home') }}"> <- All projects</a>
+    <h1 class="mt-2">{{ p.project_name }}</h1>
+
+    <form method="post" action="{{ url_for('views.edit_project', pid=p.id) }}" class="row g-2 mb-4">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <div class="col-md-4"><input name="name" value="{{ p.project_name }}" class="form-control" maxlength="150" required aria-label="Project name"></div>
+        <div class="col-md-3"><input type="date" name="start" value="{{ p.start_date }}" class="form-control" required aria-label="Start date"></div>
+        <div class="col-md-3"><input type="date" name="end" value="{{ p.end_date }}" class="form-control" required aria-label="End date"></div>
+        <div class="col-md-2"><button class="btn btn-purple w-100">Save changes</button></div>
+    </form>
+
+    <h2>Timeline <small class="fs-6">{{ done }} of {{ total }} tasks done</small></h2>
+    <div class="timeline">
+        <div class="timeline-fill" style="width:{{ today_pct }}%"></div>
+        {% for m in milestones %}
+        <span class="timeline-dot {{ m.status|lower }}" style="left:{{ pct(m.due_date) }}%" title="{{ m.title }}, {{ m.due_date }}"></span>
+        {% endfor %}
+    </div>
+    <div class="d-flex justify-content-between mb-3"><span>{{ p.start_date }}</span><span>{{ p.end_date }}</span></div>
+
+    {% for m in milestones %}
+    <div class="card mb-3 text-white">
+        <div class="card-header d-flex justify-content-between">
+            <span><strong>{{ m.title }}</strong> due {{ m.due_date }} ({{ m.status }})</span>
+            {{ post(url_for('views.delete_milestone', pid=p.id, mid=m.id), 'Delete milestone', 'btn btn-sm btn-link text-white') }}
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {% for status, label in [('todo', 'To do'), ('doing', 'Doing'), ('done', 'Done')] %}
+                <div class="col-md-4">
+                    <h6>{{ label }}</h6>
+                    {% for t in m.tasks if t.status == status %}
+                    <div class="task">
+                        {{ t.title }}
+                        <div>
+                            {{ post(url_for('views.move_task', pid=p.id, tid=t.id), 'Move on', 'btn btn-sm btn-link text-white p-0') }}
+                            {{ post(url_for('views.delete_task', pid=p.id, tid=t.id), 'Delete', 'btn btn-sm btn-link text-white p-0 ms-2') }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="card-footer">
+            <form method="post" action="{{ url_for('views.add_task', pid=p.id, mid=m.id) }}" class="d-flex gap-2">
+                <input type="hidden" name="csrf" value="{{ csrf_token }}">
+                <input name="title" class="form-control" placeholder="New task" maxlength="160" required>
+                <button class="btn btn-purple">Add task</button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p>Add a milestone to start planning tasks.</p>
+    {% endfor %}
+
+    <form method="post" action="{{ url_for('views.add_milestone', pid=p.id) }}" class="row g-2 mb-4">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <div class="col-md-6"><input name="title" class="form-control" placeholder="Milestone" maxlength="160" required></div>
+        <div class="col-md-4"><input type="date" name="due" class="form-control" required aria-label="Due date"></div>
+        <div class="col-md-2"><button class="btn btn-purple w-100">Add milestone</button></div>
+    </form>
+
+    <h2>Inspiration board</h2>
+    <form method="post" action="{{ url_for('views.add_moodboard', pid=p.id) }}" enctype="multipart/form-data" class="row g-2 mb-3">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <div class="col-md-5"><textarea name="note" class="form-control" rows="2" placeholder="Write your ideas for the moodboard"></textarea></div>
+        <div class="col-md-5"><input type="file" name="image" accept="image/*" class="form-control"></div>
+        <div class="col-md-2"><button class="btn btn-purple w-100">Pin it</button></div>
+    </form>
+
+    <div class="board">
+        {% for i in moodboards %}
+        <div class="pin">
+            {% if i.image_file %}<img src="{{ url_for('views.moodboard_image', iid=i.id) }}" alt="" loading="lazy">{% endif %}
+            {% if i.note %}<p>{{ i.note }}</p>{% endif %}
+            <div class="px-3 pb-2">{{ post(url_for('views.delete_moodboard', pid=p.id, iid=i.id), 'Delete', 'btn btn-sm btn-link text-white p-0') }}</div>
+        </div>
+        {% else %}
+        <p>Nothing pinned yet. Add a note or an image above.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

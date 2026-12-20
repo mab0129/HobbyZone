@@ -1,0 +1,131 @@
+:root {
+    --primary-bg-color:  #efc7ff;
+    --secondary-bg-color: #9370a1d4;
+    --primary-color: #ffffff; 
+    --dark-bg-color:  #6d5c74;
+    --super-dark-purple: #212529;
+    --heavy-font: 700;
+    --super-heavy-font: 800;
+    }
+    body{
+      background-color: var(--primary-bg-color);  
+    }
+    a{
+        text-decoration: none !important;
+    }
+    .heavy-text{
+        font-weight: var(--super-heavy-font);
+    }
+    .dark-text{
+        color: var(--super-dark-purple);
+    }
+    .nav-link{
+        color: var(--primary-color) !important;
+        font-weight: var(--super-heavy-font) !important;
+        font-size: 1.5rem;
+    }
+    .navbar{
+        background-color: var(--dark-bg-color) !important;
+    }
+    .card{
+        border: 1px solid var(--primary-color);
+    }
+    .card-header, .card-footer{
+       background-color: var(--dark-bg-color) !important;
+    }
+    .card-body{
+        background-color: var(--secondary-bg-color) !important;
+    }
+    .btn-purple{
+        background-color: var(--dark-bg-color) !important;
+        color: var(--primary-color);
+        font-weight: var(--heavy-font);
+    }
+    .form-label{
+        font-weight: var(--heavy-font);
+    }
+    input{
+        background-color: var(--primary-bg-color) !important;
+        color: var(--dark-bg-color) !important;
+        font-weight: var(--heavy-font) !important;
+        border: 1px solid var(--primary-color) !important;
+    }
+    input:focus{
+        border-color: var(--dark-bg-color) !important;
+        box-shadow: -1px -1px 8px 5px var(--dark-bg-color) !important;
+    } 
+
+    textarea{
+        background-color:var(--primary-bg-color) !important;
+        color:var(--dark-bg-color) !important;
+        font-weight:var(--heavy-font) !important;
+    }
+
+    .timeline{
+        position:relative;
+        height:10px;
+        background:var(--secondary-bg-color);
+        border-radius:5px;
+        margin:28px 0 8px;
+    }
+    .timeline-fill{
+        height:100%;
+        background:var(--dark-bg-color);
+        border-radius:5px;
+    }
+    .timeline-dot{
+        position:absolute;
+        top:-5px;
+        width:20px;
+        height:20px;
+        margin-left:-10px;
+        border-radius:50%;
+        border:3px solid #fff;
+        background:#fff;
+    }
+    .timeline-dot.active{
+        background:#ffb347;
+    }
+    .timeline-dot.completed{
+        background:#3fae6a;
+    }
+    .timeline-dot.pending{
+        background:#e0567a;
+    }
+    .task{
+        background:var(--dark-bg-color);
+        color:#fff;
+        border-radius:8px;
+        padding:8px 10px;
+        margin-bottom:8px;
+        overflow-wrap:anywhere;
+    }
+    .board{
+        columns:240px;
+        column-gap:14px;
+    }
+    .pin{
+        break-inside:avoid;
+        background:var(--dark-bg-color);
+        color:#fff;
+        border-radius:16px;
+        overflow:hidden;
+        margin-bottom:14px;
+    }
+    .pin img{
+        display:block;
+        width:100%;
+    }
+    .pin p{
+        margin:12px;
+        white-space:pre-wrap;       
+        overflow-wrap:anywhere;
+    }
+
+
+
+    /* 
+    bin dawood bag
+    lungi
+    saffron
+     */

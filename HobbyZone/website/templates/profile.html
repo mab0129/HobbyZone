@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %} Profile {% endblock %}
+{% block content %}
+<div class="w-100 py-4" style="max-width:600px">
+    <h1>Your profile</h1>
+    <p>{{ stats.projects }} projects, {{ stats.milestones }} milestones, {{ stats.moodboards }} pinned moodboards</p>
+
+    <div class="card mb-4 text-white">
+        <div class="card-header"><h2 class="h4 mb-0">Personal info</h2></div>
+        <div class="card-body">
+            <form method="post" action="{{ url_for('profile.update') }}">
+                <input type="hidden" name="csrf" value="{{ csrf_token }}">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input class="form-control" id="username" name="username" value="{{ user.username }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+                </div>
+                <button class="btn btn-purple">Save changes</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card mb-4 text-white">
+        <div class="card-header"><h2 class="h4 mb-0">Change password</h2></div>
+        <div class="card-body">
+            <form method="post" action="{{ url_for('profile.password') }}">
+                <input type="hidden" name="csrf" value="{{ csrf_token }}">
+                <div class="mb-3">
+                    <label for="current" class="form-label">Current password</label>
+                    <input type="password" class="form-control" id="current" name="current" required>
+                </div>
+                <div class="mb-3">
+                    <label for="new" class="form-label">New password</label>
+                    <input type="password" class="form-control" id="new" name="new" required>
+                </div>
+                <div class="mb-3">
+                    <label for="confirm" class="form-label">Confirm new password</label>
+                    <input type="password" class="form-control" id="confirm" name="confirm" required>
+                </div>
+                <button class="btn btn-purple">Change password</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card mb-4 border-danger text-white">
+        <div class="card-header"><h2 class="h4 mb-0">Delete account</h2></div>
+        <div class="card-body">
+            <p>This permanently deletes your account, all your projects, tasks and pinned images. It cannot be undone.</p>
+            <form method="post" action="{{ url_for('profile.delete') }}"
+                  onsubmit="return confirm('Delete your account and everything in it? This cannot be undone.')">
+                <input type="hidden" name="csrf" value="{{ csrf_token }}">
+                <div class="mb-3">
+                    <label for="delpw" class="form-label">Enter your password to confirm</label>
+                    <input type="password" class="form-control" id="delpw" name="password" required>
+                </div>
+                <button class="btn btn-danger">Delete my account</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
